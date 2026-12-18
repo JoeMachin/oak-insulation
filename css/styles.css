@@ -122,3 +122,69 @@ ul {
     scroll-behavior: auto;
   }
 }
+/* ---------- 6. Burger button ---------- */
+.burger {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--ink);
+  transition: transform 0.5s var(--ease);
+}
+
+.burger span:nth-child(1) { transform: translateY(-4px); }
+.burger span:nth-child(2) { transform: translateY(4px); }
+
+/* Open state: the two lines cross into an X */
+.burger[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { transform: rotate(-45deg); }
+
+/* ---------- 7. Full-screen menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;                 /* sits under the header so logo + burger stay visible */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--ease), visibility 0s linear 0.5s;
+}
+
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.menu ul {
+  text-align: center;
+}
+
+.menu li {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.menu.is-open li {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered entrance */
+.menu.is-open li:nth-child(1) { transition-delay: 0.10s; }
