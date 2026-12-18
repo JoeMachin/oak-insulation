@@ -285,4 +285,222 @@ body.menu-open .site-header {
   50%      { transform: translateY(6px); }
 }
 
-/* Centre the arrow at the bottom
+/* Centre the arrow at the bottom of the screen on mobile */
+@media (max-width: 47.99rem) {
+  .scroll-cue {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- 9. About section ---------- */
+.about {
+  justify-content: flex-start;
+  padding-top: calc(var(--header-h) + 5rem);
+  padding-bottom: 7rem;
+}
+
+.about-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.about-title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.about-body {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+
+.about-lead {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.about-body p:not(.about-lead) {
+  color: var(--ink-soft);
+}
+
+.expect {
+  margin-top: 1.5rem;
+}
+
+.expect h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--green);
+}
+
+.expect li {
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(31, 36, 33, 0.15);
+  color: var(--ink-soft);
+}
+
+.expect li:last-child {
+  border-bottom: 1px solid rgba(31, 36, 33, 0.15);
+}
+
+.expect strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (min-width: 60rem) {
+  .about-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+/* ---------- 10. Contact section ---------- */
+.contact {
+  justify-content: space-between;
+  padding-bottom: 2rem;
+}
+
+.contact .container {
+  margin-block: auto;
+}
+
+.contact-title {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.contact-lead {
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  color: var(--ink-soft);
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding-bottom: 0.2em;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 5.5vw, 3rem);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--green), var(--green));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: color 0.3s ease, background-size 0.5s var(--ease);
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+  color: var(--green);
+  background-size: 100% 3px;
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(31, 36, 33, 0.15);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--green);
+}
+
+/* ---------- 12. Animations ---------- */
+.js [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+.js [data-reveal].is-visible {
+  animation: reveal 1s var(--ease) var(--delay, 0s) backwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.js .site-header {
+  animation: header-in 1s var(--ease) backwards;
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 13. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 1;
+  }
+
+  .js [data-reveal].is-visible,
+  .js .site-header {
+    animation: none;
+  }
+
+  .scroll-cue svg {
+    animation: none;
+  }
+
+  .menu,
+  .menu li,
+  .burger span {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
