@@ -264,3 +264,76 @@ ul {
     top: calc(var(--header-h) + 2rem);
   }
 }
+/* ---------- 10. Contact section ---------- */
+.contact {
+  justify-content: space-between;
+  padding-bottom: 2rem;
+}
+
+/* Centre the main content in the space above the footer */
+.contact .container {
+  margin-block: auto;
+}
+
+.contact-title {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.contact-lead {
+  max-width: 32rem;
+  margin-top: 1.75rem;
+  color: var(--ink-soft);
+}
+
+/* Large email link with an underline that draws in on hover */
+.contact-email {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding-bottom: 0.2em;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 5.5vw, 3rem);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--green), var(--green));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: color 0.3s ease, background-size 0.5s var(--ease);
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+  color: var(--green);
+  background-size: 100% 3px;
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(31, 36, 33, 0.15);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--green);
+}
