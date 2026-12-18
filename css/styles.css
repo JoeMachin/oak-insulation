@@ -188,3 +188,79 @@ ul {
 
 /* Staggered entrance */
 .menu.is-open li:nth-child(1) { transition-delay: 0.10s; }
+/* ---------- 9. About section ---------- */
+.about {
+  justify-content: flex-start;
+  padding-top: calc(var(--header-h) + 5rem);
+  padding-bottom: 7rem;
+}
+
+.about-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.about-title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.about-body {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+
+.about-lead {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.about-body p:not(.about-lead) {
+  color: var(--ink-soft);
+}
+
+/* "What you can expect" list */
+.expect {
+  margin-top: 1.5rem;
+}
+
+.expect h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--green);
+}
+
+.expect li {
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(31, 36, 33, 0.15);
+  color: var(--ink-soft);
+}
+
+.expect li:last-child {
+  border-bottom: 1px solid rgba(31, 36, 33, 0.15);
+}
+
+.expect strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Two columns on larger screens: heading left, copy right */
+@media (min-width: 60rem) {
+  .about-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
