@@ -337,3 +337,61 @@ ul {
 .site-footer a:focus-visible {
   color: var(--green);
 }
+/* ---------- 12. Animations ---------- */
+
+/* Elements wait invisibly until the script reveals them */
+.js [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+.js [data-reveal].is-visible {
+  animation: reveal 1s var(--ease) var(--delay, 0s) backwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* Header settles in on page load */
+.js .site-header {
+  animation: header-in 1s var(--ease) backwards;
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect "reduce motion" settings: show everything, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 1;
+  }
+
+  .js [data-reveal].is-visible,
+  .js .site-header {
+    animation: none;
+  }
+
+  .menu,
+  .menu li,
+  .burger span {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+}
