@@ -1,13 +1,13 @@
 /* ==========================================================
-   Oak Innsulation – styles
+   Oak Insulation – styles
    ========================================================== */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --bg: #EFE9DB;          /* page background */
-  --ink: #1F2421;         /* off-black with a hint of green */
-  --ink-soft: #4A524D;    /* secondary text */
-  --green: #065945;       /* logo green, used for accents */
+  --bg: #EFE9DB;
+  --ink: #1F2421;
+  --ink-soft: #4A524D;
+  --green: #065945;
 
   --font-heading: "Fraunces", Georgia, serif;
   --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -26,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);   /* stops the header covering anchors */
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -104,7 +104,6 @@ ul {
   justify-content: center;
 }
 
-/* Shared text container so content lines up across sections */
 .container {
   width: 100%;
   max-width: 62rem;
@@ -117,11 +116,6 @@ ul {
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
 /* ---------- 6. Burger button ---------- */
 .burger {
   position: relative;
@@ -147,7 +141,6 @@ ul {
 .burger span:nth-child(1) { transform: translateY(-4px); }
 .burger span:nth-child(2) { transform: translateY(4px); }
 
-/* Open state: the two lines cross into an X */
 .burger[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { transform: rotate(-45deg); }
 
@@ -155,7 +148,7 @@ ul {
 .menu {
   position: fixed;
   inset: 0;
-  z-index: 90;                 /* sits under the header so logo + burger stay visible */
+  z-index: 90;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,212 +179,110 @@ ul {
   transform: none;
 }
 
-/* Staggered entrance */
 .menu.is-open li:nth-child(1) { transition-delay: 0.10s; }
-/* ---------- 9. About section ---------- */
-.about {
-  justify-content: flex-start;
-  padding-top: calc(var(--header-h) + 5rem);
-  padding-bottom: 7rem;
-}
+.menu.is-open li:nth-child(2) { transition-delay: 0.18s; }
+.menu.is-open li:nth-child(3) { transition-delay: 0.26s; }
 
-.about-grid {
-  display: grid;
-  gap: 3rem;
-}
-
-.about-title {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  line-height: 1.08;
-}
-
-.about-body {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 40rem;
-}
-
-.about-lead {
-  font-family: var(--font-heading);
-  font-weight: 300;
-  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.about-body p:not(.about-lead) {
-  color: var(--ink-soft);
-}
-
-/* "What you can expect" list */
-.expect {
-  margin-top: 1.5rem;
-}
-
-.expect h3 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: var(--green);
-}
-
-.expect li {
-  padding: 1.25rem 0;
-  border-top: 1px solid rgba(31, 36, 33, 0.15);
-  color: var(--ink-soft);
-}
-
-.expect li:last-child {
-  border-bottom: 1px solid rgba(31, 36, 33, 0.15);
-}
-
-.expect strong {
-  display: block;
-  margin-bottom: 0.2rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-/* Two columns on larger screens: heading left, copy right */
-@media (min-width: 60rem) {
-  .about-grid {
-    grid-template-columns: 5fr 7fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .about-head {
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-  }
-}
-/* ---------- 10. Contact section ---------- */
-.contact {
-  justify-content: space-between;
-  padding-bottom: 2rem;
-}
-
-/* Centre the main content in the space above the footer */
-.contact .container {
-  margin-block: auto;
-}
-
-.contact-title {
-  max-width: 14ch;
-  font-size: clamp(2.75rem, 8vw, 6rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-}
-
-.contact-lead {
-  max-width: 32rem;
-  margin-top: 1.75rem;
-  color: var(--ink-soft);
-}
-
-/* Large email link with an underline that draws in on hover */
-.contact-email {
+.menu a {
   display: inline-block;
-  margin-top: 2.5rem;
-  padding-bottom: 0.2em;
+  padding: 0.35em 0;
   font-family: var(--font-heading);
   font-weight: 300;
-  font-size: clamp(1.4rem, 5.5vw, 3rem);
-  line-height: 1.2;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  background-image: linear-gradient(var(--green), var(--green));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 1px;
-  transition: color 0.3s ease, background-size 0.5s var(--ease);
-}
-
-.contact-email:hover,
-.contact-email:focus-visible {
-  color: var(--green);
-  background-size: 100% 3px;
-}
-
-/* ---------- 11. Footer ---------- */
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 62rem;
-  margin: 3rem auto 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(31, 36, 33, 0.15);
-  font-size: 0.875rem;
-  color: var(--ink-soft);
-}
-
-.site-footer a {
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  line-height: 1.1;
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.site-footer a:hover,
-.site-footer a:focus-visible {
+.menu a:hover,
+.menu a:focus-visible {
   color: var(--green);
 }
-/* ---------- 12. Animations ---------- */
 
-/* Elements wait invisibly until the script reveals them */
-.js [data-reveal]:not(.is-visible) {
-  opacity: 0;
+body.menu-open {
+  overflow: hidden;
 }
 
-.js [data-reveal].is-visible {
-  animation: reveal 1s var(--ease) var(--delay, 0s) backwards;
+body.menu-open .site-header {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
+/* ---------- 8. Landing section ---------- */
+.hero {
+  position: relative;
 }
 
-/* Header settles in on page load */
-.js .site-header {
-  animation: header-in 1s var(--ease) backwards;
+.eyebrow {
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
 }
 
-@keyframes header-in {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.hero-title {
+  font-size: clamp(3.25rem, 11vw, 8rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
-/* Respect "reduce motion" settings: show everything, no movement */
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal]:not(.is-visible) {
-    opacity: 1;
-  }
-
-  .js [data-reveal].is-visible,
-  .js .site-header {
-    animation: none;
-  }
-
-  .menu,
-  .menu li,
-  .burger span {
-    transition-duration: 0.01s;
-    transition-delay: 0s;
-  }
+.accent {
+  color: var(--green);
 }
+
+.hero-lead {
+  max-width: 34rem;
+  margin-top: 2rem;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  color: var(--ink-soft);
+}
+
+/* Secondary (outlined) button */
+.btn {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.95rem 2rem;
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--green);
+  color: var(--bg);
+}
+
+/* Down-arrow scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.scroll-cue svg {
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* Centre the arrow at the bottom
