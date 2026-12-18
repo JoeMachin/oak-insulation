@@ -1,3 +1,37 @@
+// ==========================================================
+// Oak Insulation – scripts
+// ==========================================================
+
+// ---------- Burger menu ----------
+const burger = document.querySelector('.burger');
+const menu = document.getElementById('menu');
+
+function setMenu(open) {
+  menu.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.classList.toggle('menu-open', open);
+}
+
+if (burger && menu) {
+  // Toggle on burger click
+  burger.addEventListener('click', () => {
+    setMenu(!menu.classList.contains('is-open'));
+  });
+
+  // Close when a menu link is chosen (the browser then scrolls to the section)
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Close with the Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+}
 
 // ---------- Scroll reveal ----------
 const revealEls = document.querySelectorAll('[data-reveal]');
