@@ -244,9 +244,9 @@ body.menu-open .site-header {
 .btn {
   display: inline-block;
   margin-top: 2.5rem;
-  padding: 0.95rem 2rem;
+  padding: 0.5rem 0.5rem;
   border: 1.5px solid var(--green);
-  border-radius: 999px;
+  border-radius: 400px;
   background: transparent;
   color: var(--green);
   font-size: 0.9375rem;
