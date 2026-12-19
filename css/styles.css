@@ -504,3 +504,30 @@ body.menu-open .site-header {
     transition-delay: 0s;
   }
 }
+/* ---------- 14. Edge glow ---------- */
+:root {
+  --glow: rgba(214, 168, 108, 0.32);   /* warm oak tone */
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;                 /* sits over the header and menu */
+  pointer-events: none;         /* never blocks clicks */
+  box-shadow: inset 0 0 5rem 0.5rem var(--glow);
+  opacity: 0.4;
+  animation: swell 9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes swell {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
