@@ -224,7 +224,7 @@ body.menu-open .site-header {
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 11vw, 8rem);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
   line-height: 1.02;
   letter-spacing: -0.025em;
 }
