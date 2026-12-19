@@ -9,10 +9,10 @@
   --ink-soft: #4A524D;
   --green: #065945;
 
-   --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
   --font-body: "Archivo", system-ui, -apple-system, sans-serif;
 
-  --header-h: 5rem;
+  --header-h: calc(5rem + env(safe-area-inset-top, 0px));
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -25,6 +25,7 @@
 }
 
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
@@ -75,7 +76,7 @@ ul {
   right: 0;
   z-index: 100;
   height: var(--header-h);
-  padding: 0 var(--gutter);
+  padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,6 +93,18 @@ ul {
 .logo img {
   height: 36px;
   width: auto;
+}
+
+/* Fills the status-bar zone so content never shows above the header on iPhone */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 99;
 }
 
 /* ---------- 4. Sections ---------- */
@@ -504,6 +517,7 @@ body.menu-open .site-header {
     transition-delay: 0s;
   }
 }
+
 /* ---------- 14. Edge glow ---------- */
 :root {
   --glow: rgba(214, 168, 108, 0.32);   /* warm oak tone */
