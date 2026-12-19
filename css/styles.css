@@ -9,8 +9,8 @@
   --ink-soft: #4A524D;
   --green: #065945;
 
-  --font-heading: "Fraunces", Georgia, serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+   --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, sans-serif;
 
   --header-h: 5rem;
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
