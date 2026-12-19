@@ -2,6 +2,25 @@
 // Oak Insulation – scripts
 // ==========================================================
 
+// ---------- Always start at the top ----------
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+function goToTop() {
+  if (location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  const main = document.querySelector('main');
+  if (main) main.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('load', goToTop);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) goToTop();   // when Safari restores the page from its back/forward cache
+});
+
 // ---------- Burger menu ----------
 const burger = document.querySelector('.burger');
 const menu = document.getElementById('menu');
