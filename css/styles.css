@@ -531,3 +531,11 @@ body::after {
     transform: scale(1.015);
   }
 }
+
+/* Reduced motion for the glow: placed after the glow so it wins */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
