@@ -544,27 +544,38 @@ body.menu-open .site-header::before {
 /* ---------- 12. Footer ---------- */
 .site-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 62rem;
-  margin: 3rem auto 0;
-  padding-top: 1.5rem;
+  margin: 3rem 0 0;
+  padding-top: 1rem;
   border-top: 1px solid rgba(31, 36, 33, 0.15);
   font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
-.site-footer a {
+/* Arrow matches the burger: 44px box, 24px glyph, 1.5px line, same colour */
+.to-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.5s var(--ease);
 }
 
-.site-footer a:hover,
-.site-footer a:focus-visible {
+.to-top:hover,
+.to-top:focus-visible {
   color: var(--green);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .to-top:hover,
+  .to-top:focus-visible {
+    transform: translateY(-3px);
+  }
 }
 
 /* ---------- 13. Animations ---------- */
